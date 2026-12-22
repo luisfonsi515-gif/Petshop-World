@@ -194,3 +194,4 @@ footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1f
 [hidden] { display: none !important; }
 .pic { position: relative; min-height: 150px; display: grid; place-items: center; overflow: hidden; }
 .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic img { object-fit: contain; background: #fff; }
