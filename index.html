@@ -727,6 +727,41 @@ document.addEventListener("click", (e) => {
 draw();
 </script>
   </body>
+  <style>
+  .bar, header h1, #cari, .links, .slider { display: none !important; }
+  .atas { background: #0b7a75; color: #fff; padding: 18px 16px 12px; }
+  .baris { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; max-width: 1080px; margin: auto; }
+  .logo { font-size: 30px; font-weight: 800; }
+  .baris input { flex: 1; min-width: 200px; border: 0; border-radius: 40px; padding: 14px 22px; font-size: 16px; background: #fff; color: #222; }
+  .menu-atas { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; margin-top: 14px; }
+  .menu-atas a { color: #fff; font-weight: 700; text-decoration: none; }
+  .banner { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; gap: 20px; padding: 40px 16px; background: linear-gradient(#e6f7f7, #1ba7ad); color: #14343b; text-align: center; }
+  .kotak { background: #c9362c; color: #fff; border-radius: 28px; padding: 22px 36px; font-size: 24px; font-weight: 700; }
+  .kotak b { display: block; font-size: 56px; line-height: 1.1; }
+  .besar { font-size: 44px; font-weight: 800; color: #b02a21; }
+  .hewan { background: #fff; border-radius: 24px; padding: 20px 30px; font-size: 100px; }
+</style>
+
+<div class="atas">
+  <div class="baris">
+    <div class="logo">🐾 PetWorld</div>
+    <input type="search" placeholder="Cari produk..." aria-label="Cari produk"
+      oninput="var q=this.value.toLowerCase();document.querySelectorAll('.card').forEach(function(c){c.style.display=c.querySelector('h3').textContent.toLowerCase().includes(q)?'':'none'})">
+  </div>
+  <nav class="menu-atas">
+    <a href="#pet">Pets</a>
+    <a href="#kategori">Kategori</a>
+    <a href="#produk">Produk</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#keranjang">Keranjang</a>
+  </nav>
+</div>
+
+<div class="banner">
+  <div class="kotak">Liburan Anabul<b>SERU!</b>Booking grooming sekarang</div>
+  <div class="besar">Mandi, wangi,<br>dan happy</div>
+  <div class="hewan">🐶🐱</div>
+</div>
   <script>
 function pasangFoto() {
   document.querySelectorAll(".card").forEach(function (card) {
