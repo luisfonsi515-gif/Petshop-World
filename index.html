@@ -233,9 +233,17 @@ footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1f
 <div class="atas"><div class="baris"><div class="logo">🐾 PetWorld</div>
 <input type="search" placeholder="Cari produk..." aria-label="Cari produk" oninput="var q=this.value.toLowerCase();document.querySelectorAll('.card').forEach(function(c){c.hidden=!c.querySelector('h3').textContent.toLowerCase().includes(q)})"></div>
 <nav class="menu-atas"><a href="#pet">Pets</a><a href="#kategori">Kategori</a><a href="#produk">Produk</a><a href="#layanan">Layanan</a><a href="#keranjang">Keranjang</a></nav></div>
-<div class="banner"><div class="kotak">Pesta Liburan Anabul<b>SALE!</b>Hingga 13 Januari 2027</div>
-<div class="besar">HEMAT hingga<br><span style="font-size:100px">20%</span></div>
-<div class="promo"><img src="promo.jpg" alt="Promo PetWorld" onerror="this.parentNode.textContent='🐶🐱'"></div></div>
+<style>
+.banner{justify-content:space-evenly;gap:32px;padding:44px 16px;background:linear-gradient(120deg,#0b4f55,#0b7a75);color:#fff;text-align:center}
+.label{background:#ffcc4d;color:#14343b;border-radius:28px;padding:22px 30px;font-size:22px;font-weight:800;transform:rotate(-4deg)}
+.label b{display:block;font-size:66px;line-height:1}
+.angka{font-size:28px;font-weight:800}.angka b{display:block;font-size:clamp(96px,16vw,180px);line-height:1;color:#ffcc4d}
+.bingkai{background:#fff;border-radius:24px;padding:14px;display:flex;gap:8px;color:#14343b}
+.bingkai img{width:clamp(84px,13vw,150px);height:clamp(120px,18vw,200px);object-fit:contain}
+</style>
+<div class="banner"><div class="label">Pesta Liburan Anabul<b>SALE!</b>s.d. 13 Januari 2027</div>
+<div class="angka">Diskon<b>50%</b>untuk semua produk</div>
+<div class="bingkai"><img data-foto="P04" alt="Makanan anjing"><img data-foto="H01" alt="Kucing Milo"><img data-foto="P01" alt="Makanan kucing"></div></div>
 
     <div class="bar">Buka setiap hari 09.00–20.00 · Grooming bisa dipesan online</div>
 <header><h1>🐾 PetWorld</h1><nav id="role" aria-label="Masuk sebagai"></nav><nav id="menu" aria-label="Menu"></nav></header>
@@ -322,6 +330,8 @@ const say = (t) => {
   clearTimeout(say.t);
   say.t = setTimeout(() => ($("#msg").textContent = ""), 3500);
 };
+// Diskon 50% untuk produk (bukan hewan dan grooming) sampai 13 Januari 2027
+const hargaJual = (x) => x.k === "produk" && new Date() < new Date("2027-01-14T00:00") ? Math.round(x.harga * 0.5) : x.harga;
 const items = () =>
   ["produk", "hewan", "layanan"].flatMap((k) =>
     db[k].map((x) => ({ ...x, k })),
@@ -661,7 +671,7 @@ document.addEventListener("submit", (e) => {
       id: x.id,
       k: x.k,
       nama: x.nama,
-      harga: x.harga,
+      harga: hargaJual(x),
       qty,
       jadwal: svc ? d.jadwal : "",
     };
@@ -711,7 +721,7 @@ const card = (x) => {
   const input = svc ? inp("jadwal", "Pilih jadwal", "", "datetime-local") : inp("qty", "Jumlah", 1, "number", 'min="1"');
   const info = svc ? x.deskripsi : `${x.jenis}, stok ${x.stok}`;
   const action = !svc && x.stok < 1 ? "<p>Stok habis</p>" : form("cart", `<input type="hidden" name="item" value="${esc(x.id)}">${input}`, svc ? "Booking" : "Tambah ke keranjang");
-  return `<article class="card"><div class="pic" aria-hidden="true">${icon(x)}<img src="${FOTO[x.id] || ""}" alt="" onerror="this.remove()"></div><h3>${esc(x.nama)}</h3><p>${esc(info)}<br><b>${rp(x.harga)}</b></p>${action}</article>`;
+  return `<article class="card"><div class="pic" aria-hidden="true">${icon(x)}<img src="${FOTO[x.id] || ""}" alt="" onerror="this.remove()"></div><h3>${esc(x.nama)}</h3><p>${esc(info)}<br>${hargaJual(x) < x.harga ? `<s>${rp(x.harga)}</s> ` : ""}<b>${rp(hargaJual(x))}</b></p>${action}</article>`;
 };
 const grid = (list) => `<div class="grid">${list.map(card).join("") || "<p>Belum ada data.</p>"}</div>`;
 
@@ -748,5 +758,6 @@ document.addEventListener("click", (e) => {
 
 draw();
 </script>
-  </body>
+  <script>document.querySelectorAll("img[data-foto]").forEach(function(i){i.src=FOTO[i.dataset.foto]})</script>
+</body>
 </html>
