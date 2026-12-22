@@ -464,7 +464,7 @@ const card = (x) => {
   const input = svc ? inp("jadwal", "Pilih jadwal", "", "datetime-local") : inp("qty", "Jumlah", 1, "number", 'min="1"');
   const info = svc ? x.deskripsi : `${x.jenis}, stok ${x.stok}`;
   const action = !svc && x.stok < 1 ? "<p>Stok habis</p>" : form("cart", `<input type="hidden" name="item" value="${esc(x.id)}">${input}`, svc ? "Booking" : "Tambah ke keranjang");
-  return `<article class="card"><div class="pic" aria-hidden="true">${icon(x)}<img src="img/${encodeURIComponent(x.id)}.jpg" alt="" onerror="this.remove()"></div><h3>${esc(x.nama)}</h3><p>${esc(info)}<br><b>${rp(x.harga)}</b></p>${action}</article>`;
+  return `<article class="card"><div class="pic" aria-hidden="true">${icon(x)}<img src="${encodeURIComponent(x.id)}.JPG" alt="" onerror="this.remove()"></div><h3>${esc(x.nama)}</h3><p>${esc(info)}<br><b>${rp(x.harga)}</b></p>${action}</article>`;
 };
 const grid = (list) => `<div class="grid">${list.map(card).join("") || "<p>Belum ada data.</p>"}</div>`;
 
